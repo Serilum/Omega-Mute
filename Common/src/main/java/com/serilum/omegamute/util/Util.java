@@ -1,7 +1,7 @@
 package com.serilum.omegamute.util;
 
-import com.natamus.collective.functions.DataFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.DataFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.omegamute.data.Constants;
 import com.serilum.omegamute.data.Variables;
 import net.minecraft.core.Registry;

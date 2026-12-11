@@ -1,7 +1,7 @@
 package com.serilum.omegamute;
 
-import com.natamus.collective.config.DuskConfigCustomFile;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.config.DuskConfigCustomFile;
+import com.serilum.collective.services.Services;
 import com.serilum.omegamute.util.Reference;
 import com.serilum.omegamute.util.Util;
 

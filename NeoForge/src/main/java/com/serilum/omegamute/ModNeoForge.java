@@ -1,7 +1,7 @@
 package com.serilum.omegamute;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.omegamute.neoforge.events.NeoForgeSoundEvents;
 import com.serilum.omegamute.util.Reference;
 import net.neoforged.api.distmarker.Dist;

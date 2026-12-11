@@ -1,6 +1,6 @@
 package com.serilum.omegamute;
 
-import com.natamus.collective.fabric.callbacks.CollectiveSoundEvents;
+import com.serilum.collective.fabric.callbacks.CollectiveSoundEvents;
 import com.serilum.omegamute.data.Constants;
 import com.serilum.omegamute.data.Variables;
 import com.serilum.omegamute.events.SoundEvents;
@@ -8,7 +8,7 @@ import com.serilum.omegamute.fabric.cmds.FabricCommandOmega;
 import com.serilum.omegamute.util.Util;
 import net.fabricmc.api.ClientModInitializer;
 import com.serilum.omegamute.util.Reference;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.ShouldLoadCheck;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.minecraft.client.multiplayer.ClientLevel;

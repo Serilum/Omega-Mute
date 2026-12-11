@@ -2,19 +2,18 @@ package com.serilum.omegamute.cmds;
 import com.serilum.omegamute.util.Reference;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.natamus.collective.functions.CommandConfirmFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.CommandConfirmFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.omegamute.data.Constants;
 import com.serilum.omegamute.data.Variables;
 import com.serilum.omegamute.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,33 +32,33 @@ public class CommandOmega {
 				return query();
 			}))
 
-			.then(Commands.literal("listen").requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player)
+			.then(Commands.literal("listen")
 			.executes((command) -> {
 				return listen(false);
 			}))
-			.then(Commands.literal("listen").requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player)
+			.then(Commands.literal("listen")
 			.then(Commands.literal("all")
 			.executes((command) -> {
 				return listen(true);
 			})))
 
 			.then(Commands.literal("mute")
-			.then(Commands.argument("string-contains", StringArgumentType.greedyString())
+			.then(Commands.argument("string-contains", StringArgument.greedyString())
 			.executes((command) -> {
-				return mute(StringArgumentType.getString(command, "string-contains"));
+				return mute(StringArgument.getString(command, "string-contains"));
 			})))
 
 			.then(Commands.literal("cull")
-			.then(Commands.argument("cull-time", IntegerArgumentType.integer(0, 3600))
-			.then(Commands.argument("string-contains", StringArgumentType.greedyString())
+			.then(Commands.argument("cull-time", IntegerArgument.integer(0, 3600))
+			.then(Commands.argument("string-contains", StringArgument.greedyString())
 			.executes((command) -> {
-				return cull(StringArgumentType.getString(command, "string-contains"), IntegerArgumentType.getInteger(command, "cull-time"));
+				return cull(StringArgument.getString(command, "string-contains"), IntegerArgument.getInteger(command, "cull-time"));
 			}))))
 
 			.then(Commands.literal("unmute")
-			.then(Commands.argument("string-contains", StringArgumentType.greedyString())
+			.then(Commands.argument("string-contains", StringArgument.greedyString())
 			.executes((command) -> {
-				return unmute(StringArgumentType.getString(command, "string-contains"));
+				return unmute(StringArgument.getString(command, "string-contains"));
 			})))
 
 			.then(Commands.literal("settings")

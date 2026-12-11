@@ -1,13 +1,12 @@
 package com.serilum.omegamute.fabric.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.natamus.collective.functions.CommandConfirmFunctions;
+import com.serilum.collective.functions.CommandConfirmFunctions;
 import com.serilum.omegamute.cmds.CommandOmega;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 
 public class FabricCommandOmega {
 	public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
@@ -22,33 +21,33 @@ public class FabricCommandOmega {
 				return CommandOmega.query();
 			}))
 
-			.then(ClientCommands.literal("listen").requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player)
+			.then(ClientCommands.literal("listen")
 			.executes((command) -> {
 				return CommandOmega.listen(false);
 			}))
-			.then(ClientCommands.literal("listen").requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player)
+			.then(ClientCommands.literal("listen")
 			.then(ClientCommands.literal("all")
 			.executes((command) -> {
 				return CommandOmega.listen(true);
 			})))
 
 			.then(ClientCommands.literal("mute")
-			.then(ClientCommands.argument("string-contains", StringArgumentType.greedyString())
+			.then(ClientCommands.argument("string-contains", StringArgument.greedyString())
 			.executes((command) -> {
-				return CommandOmega.mute(StringArgumentType.getString(command, "string-contains"));
+				return CommandOmega.mute(StringArgument.getString(command, "string-contains"));
 			})))
 
 			.then(ClientCommands.literal("cull")
-			.then(ClientCommands.argument("cull-time", IntegerArgumentType.integer(0, 3600))
-			.then(ClientCommands.argument("string-contains", StringArgumentType.greedyString())
+			.then(ClientCommands.argument("cull-time", IntegerArgument.integer(0, 3600))
+			.then(ClientCommands.argument("string-contains", StringArgument.greedyString())
 			.executes((command) -> {
-				return CommandOmega.cull(StringArgumentType.getString(command, "string-contains"), IntegerArgumentType.getInteger(command, "cull-time"));
+				return CommandOmega.cull(StringArgument.getString(command, "string-contains"), IntegerArgument.getInteger(command, "cull-time"));
 			}))))
 
 			.then(ClientCommands.literal("unmute")
-			.then(ClientCommands.argument("string-contains", StringArgumentType.greedyString())
+			.then(ClientCommands.argument("string-contains", StringArgument.greedyString())
 			.executes((command) -> {
-				return CommandOmega.unmute(StringArgumentType.getString(command, "string-contains"));
+				return CommandOmega.unmute(StringArgument.getString(command, "string-contains"));
 			})))
 
 			.then(ClientCommands.literal("settings")

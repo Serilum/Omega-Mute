@@ -1,6 +1,6 @@
 package com.serilum.omegamute.events;
 
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.omegamute.data.Constants;
 import com.serilum.omegamute.data.Variables;
 import net.minecraft.ChatFormatting;
